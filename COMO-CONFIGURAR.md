@@ -32,7 +32,9 @@ E rode o **`supabase/04_cartao_individual.sql`**. Com ele, o post do Teams no di
 - Quem já estava cadastrado ganha o cartão sozinho no próximo acesso.
 - Também dá pra gerar os que faltarem em **Administração → Pessoas → 🖼️ Gerar cartões que faltam**.
 
-E rode o **`supabase/05_parabens_fim_de_semana_na_sexta.sql`**. Com ele, aniversário no sábado ou domingo ganha o parabéns no Teams na **sexta anterior, às 8h**, com o texto "Neste domingo (11/10) é dia de festa!".
+E rode o **`supabase/05_parabens_fim_de_semana_na_sexta.sql`** (o 06 abaixo substitui a regra dele).
+
+E rode o **`supabase/06_parabens_depois_do_aniversario.sql`**. Parabéns antes do aniversário dá azar, então o post do Teams agora sai **às 8h do primeiro dia útil depois do aniversário**: aniversário de segunda a quinta → dia seguinte; sexta, sábado ou domingo → segunda. O texto vira "Ontem foi dia de festa na Orion!" (ou "No sábado (10/10) foi dia de festa..."). Feriados não são considerados. O e-mail de aviso antes continua, mas agora pede pra guardar o parabéns pra depois.
 
 ### E-mail de confirmação com código
 
@@ -140,7 +142,7 @@ update usuarios_permissoes set abas = abas || '["plus_admin"]'::jsonb where emai
 - **Login**: mesma conta do GPS. No PLuS não precisa de aprovação: qualquer e-mail `@oriontransmissao.com.br` entra.
 - **Cadastro**: foto, dia e mês são obrigatórios, junto com a autorização de uso da imagem (LGPD). O ano **não** é pedido.
 - **Todo dia às 8h** o Supabase roda `plus_rodar_avisos()`:
-  - 🎂 **no dia**: post no Teams com a foto;
+  - 🎂 **no primeiro dia útil depois do aniversário**: post no Teams com a foto;
   - 📧 **N dias antes**: e-mail para todos menos o aniversariante.
 
   Nada é mandado duas vezes: tudo fica registrado em `plus_envios`.
